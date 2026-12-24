@@ -73,7 +73,7 @@ jobs:
           zipStorePath=wrapper/dists
           distributionUrl=https\://services.gradle.org/distributions/gradle-9.3.1-all.zip
           EOF
-
+          sed -i -E 's/minSdkVersion[[:space:]]+flutter\.minSdkVersion/minSdkVersion 24/; s/minSdkVersion[[:space:]]+23/minSdkVersion 24/; s/minSdk[[:space:]]+23/minSdk 24/' android/app/build.gradle
       - name: Get dependencies
         working-directory: ${{ env.PROJECT_DIR }}
         run: flutter pub get
